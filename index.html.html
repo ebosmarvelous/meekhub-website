@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meekhub – Gift Cards & Crypto Exchange</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #0d0d0d;
+    --bg2:      #111111;
+    --card:     #1a2a0e;
+    --card2:    #162408;
+    --cardbord: #2a4010;
+    --accent:   #c8f135;
+    --accent-d: #a8d020;
+    --text:     #ffffff;
+    --muted:    #888888;
+    --muted2:   #555555;
+    --wa:       #25D366;
+    --wa-h:     #1ebe5d;
+    --border:   #222222;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ══════════════════════════════════════
+     REUSABLE WA SVG PATH
+  ══════════════════════════════════════ */
+  .wa-path-1 { d: path("M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"); }
+
+  /* ══════════════════════════════════════
+     NAV
+  ══════════════════════════════════════ */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:200;
+    background: rgba(13,13,13,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    height: 66px;
+    display: flex; align-items: center;
+  }
+  .nav-inner {
+    width:100%; max-width:1200px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 0 28px;
+  }
+
+  .logo-wrap { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .logo-icon {
+    width:38px; height:38px; border-radius:10px;
+    background: var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:1.1rem; color:#000; letter-spacing:-0.05em;
+  }
+  .logo-text { font-size:1.25rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+  .logo-text span { color:var(--accent); }
+
+  .nav-links { display:flex; align-items:center; gap:6px; list-style:none; }
+  .nav-links a {
+    padding:7px 16px; border-radius:8px;
+    color:var(--muted); text-decoration:none;
+    font-size:0.88rem; font-weight:500;
+    transition:color .2s, background .2s;
+  }
+  .nav-links a:hover { color:var(--text); background:rgba(255,255,255,0.05); }
+  .nav-links a.active {
+    background: var(--accent); color:#000; font-weight:700;
+    border-radius:8px;
+  }
+
+  .nav-right { display:flex; align-items:center; gap:10px; }
+  .nav-wa {
+    display:flex; align-items:center; gap:7px;
+    background:var(--wa); color:#fff; text-decoration:none;
+    padding:9px 20px; border-radius:8px;
+    font-size:0.85rem; font-weight:700;
+    transition:background .2s, transform .2s;
+  }
+  .nav-wa:hover { background:var(--wa-h); transform:translateY(-1px); }
+  .nav-wa svg { width:14px; height:14px; fill:#fff; }
+
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+  .hamburger span { display:block; width:22px; height:2px; background:var(--text); border-radius:2px; }
+
+  .mob-menu {
+    display:none; position:fixed; inset:0; z-index:199;
+    background:rgba(13,13,13,0.98);
+    flex-direction:column; align-items:center; justify-content:center; gap:26px;
+  }
+  .mob-menu.open { display:flex; }
+  .mob-menu a { color:var(--text); text-decoration:none; font-size:1.6rem; font-weight:800; transition:color .2s; }
+  .mob-menu a:hover { color:var(--accent); }
+  .mob-close { position:absolute; top:20px; right:24px; background:none; border:none; color:var(--muted); font-size:1.6rem; cursor:pointer; }
+
+  /* ══════════════════════════════════════
+     HERO
+  ══════════════════════════════════════ */
+  .hero {
+    min-height:100vh; padding:100px 28px 80px;
+    display:flex; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  /* subtle green glow behind hero text */
+  .hero::before {
+    content:'';
+    position:absolute; top:-200px; left:-100px;
+    width:600px; height:600px; border-radius:50%;
+    background: radial-gradient(circle, rgba(200,241,53,0.07) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner { max-width:1200px; margin:0 auto; width:100%; }
+  .hero-content { max-width:680px; }
+
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--cardbord);
+    background:var(--card2);
+    color:var(--accent);
+    padding:6px 16px; border-radius:6px;
+    font-size:0.76rem; font-weight:700; letter-spacing:0.1em;
+    text-transform:uppercase; margin-bottom:28px;
+    animation:fadeUp .5s ease both;
+  }
+  .hero-badge::before {
+    content:''; width:6px; height:6px; border-radius:50%;
+    background:var(--accent); animation:blink 2s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .hero h1 {
+    font-size:clamp(2.8rem,6vw,5.2rem);
+    font-weight:900; line-height:1.0;
+    letter-spacing:-0.03em;
+    color:var(--text); margin-bottom:8px;
+    animation:fadeUp .5s .08s ease both;
+  }
+  .hero h1 .lime { color:var(--accent); font-style:italic; }
+
+  .hero-sub {
+    font-size:1.05rem; color:var(--muted);
+    max-width:520px; margin: 20px 0 36px;
+    line-height:1.7;
+    animation:fadeUp .5s .16s ease both;
+  }
+
+  .hero-btns {
+    display:flex; gap:14px; flex-wrap:wrap;
+    animation:fadeUp .5s .24s ease both;
+  }
+  .btn-lime {
+    display:inline-flex; align-items:center; gap:9px;
+    background:var(--accent); color:#000;
+    text-decoration:none; padding:13px 28px;
+    border-radius:8px; font-weight:800; font-size:0.95rem;
+    transition:background .2s, transform .2s, box-shadow .2s;
+  }
+  .btn-lime:hover { background:var(--accent-d); transform:translateY(-2px); box-shadow:0 8px 28px rgba(200,241,53,.25); }
+
+  .btn-wa-lg {
+    display:inline-flex; align-items:center; gap:9px;
+    background:var(--wa); color:#fff;
+    text-decoration:none; padding:13px 28px;
+    border-radius:8px; font-weight:700; font-size:0.95rem;
+    transition:background .2s, transform .2s;
+  }
+  .btn-wa-lg:hover { background:var(--wa-h); transform:translateY(-2px); }
+  .btn-wa-lg svg, .btn-lime svg { width:17px; height:17px; fill:currentColor; flex-shrink:0; }
+
+  .btn-ghost {
+    display:inline-flex; align-items:center; gap:8px;
+    border:1.5px solid var(--border); color:var(--text);
+    text-decoration:none; padding:13px 26px;
+    border-radius:8px; font-weight:600; font-size:0.95rem;
+    transition:border-color .2s, background .2s;
+  }
+  .btn-ghost:hover { border-color:var(--accent); background:rgba(200,241,53,0.04); color:var(--accent); }
+
+  .hero-stats {
+    display:flex; gap:44px; margin-top:52px; flex-wrap:wrap;
+    animation:fadeUp .5s .32s ease both;
+  }
+  .stat-n { font-size:2rem; font-weight:900; color:var(--text); line-height:1; }
+  .stat-n span { color:var(--accent); }
+  .stat-l { font-size:0.76rem; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:0.05em; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+
+  /* ══════════════════════════════════════
+     CONNECT BOX (like the reference site)
+  ══════════════════════════════════════ */
+  .connect-box {
+    margin: 0 28px;
+    background: var(--card);
+    border:1px solid var(--cardbord);
+    border-radius:14px; padding:28px 32px;
+  }
+  .connect-box h3 {
+    font-size:1.1rem; font-weight:800;
+    color:var(--accent); margin-bottom:6px;
+  }
+  .connect-box p { font-size:0.88rem; color:var(--muted); margin-bottom:18px; }
+  .connect-row { display:flex; gap:12px; flex-wrap:wrap; }
+  .connect-input {
+    flex:1; min-width:200px;
+    background:#0d0d0d; border:1px solid var(--border);
+    color:var(--muted); padding:12px 16px;
+    border-radius:8px; font-size:0.9rem; font-family:inherit;
+    outline:none;
+    transition:border-color .2s;
+  }
+  .connect-input:focus { border-color:var(--accent); color:var(--text); }
+
+  /* ══════════════════════════════════════
+     SHARED SECTION
+  ══════════════════════════════════════ */
+  section { padding:90px 28px; }
+  .sw { max-width:1200px; margin:0 auto; }
+
+  .s-tag {
+    display:inline-flex; align-items:center; gap:6px;
+    border:1px solid var(--cardbord);
+    background:var(--card2);
+    color:var(--accent);
+    padding:4px 14px; border-radius:6px;
+    font-size:0.72rem; font-weight:700; letter-spacing:0.12em;
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .s-tag.crypto { border-color:#1e3820; background:#0e2010; color:#4ade80; }
+  .s-tag.shop   { border-color:#1a2e1a; background:#0e1e0e; color:var(--wa); }
+  .s-tag.blog   { border-color:var(--cardbord); }
+
+  .s-title {
+    font-size:clamp(1.9rem,3.8vw,2.8rem);
+    font-weight:900; letter-spacing:-0.03em;
+    color:var(--text); line-height:1.05; margin-bottom:12px;
+  }
+  .s-sub { color:var(--muted); font-size:0.95rem; max-width:480px; margin-bottom:44px; line-height:1.7; }
+
+  .reveal { opacity:0; transform:translateY(22px); transition:opacity .6s, transform .6s; }
+  .reveal.on { opacity:1; transform:none; }
+
+  /* ══════════════════════════════════════
+     CARD SHARED
+  ══════════════════════════════════════ */
+  .grid-4 { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:18px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+
+  .card {
+    background:var(--card); border:1px solid var(--cardbord);
+    border-radius:14px; overflow:hidden;
+    transition:transform .28s, border-color .28s, box-shadow .28s;
+  }
+  .card:hover {
+    transform:translateY(-5px);
+    border-color:var(--accent);
+    box-shadow:0 12px 36px rgba(200,241,53,.1);
+  }
+
+  /* card visual banner */
+  .cv {
+    width:100%; height:160px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:3rem; position:relative; overflow:hidden;
+  }
+  /* shine on hover */
+  .cv::after {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);
+    transform:translateX(-100%); transition:transform .5s;
+  }
+  .card:hover .cv::after { transform:translateX(100%); }
+
+  /* gift card colors */
+  .cv-apple   { background:linear-gradient(135deg,#1a1a1e,#2d2d30); }
+  .cv-itunes  { background:linear-gradient(135deg,#7a0a20,#c0152a); }
+  .cv-google  { background:linear-gradient(135deg,#0a2a6e,#1155cc); }
+  .cv-steam   { background:linear-gradient(135deg,#0d1a24,#1b3a50); }
+  .cv-ebay    { background:linear-gradient(135deg,#8a0a10,#002080); }
+  .cv-sephora { background:linear-gradient(135deg,#0d0d0d,#2a2a2a); }
+  /* crypto colors */
+  .cv-btc  { background:linear-gradient(135deg,#1a0e00,#3a2000); }
+  .cv-eth  { background:linear-gradient(135deg,#080820,#14145a); }
+  .cv-usdt { background:linear-gradient(135deg,#001a10,#005030); }
+  .cv-pm   { background:linear-gradient(135deg,#100020,#280050); }
+  /* shop colors */
+  .cv-s1 { background:linear-gradient(135deg,#0d0010,#200030); }
+  .cv-s2 { background:linear-gradient(135deg,#000a14,#001e38); }
+  .cv-s3 { background:linear-gradient(135deg,#120e00,#302400); }
+  .cv-s4 { background:linear-gradient(135deg,#020a02,#0a1e0a); }
+
+  .card-body { padding:18px 18px 20px; }
+  .card-name { font-weight:800; font-size:0.98rem; color:var(--text); margin-bottom:4px; }
+
+  .ticker {
+    display:inline-block;
+    background:rgba(200,241,53,.08); border:1px solid rgba(200,241,53,.2);
+    color:var(--accent); font-size:0.68rem; font-weight:700;
+    letter-spacing:.07em; text-transform:uppercase;
+    padding:2px 10px; border-radius:4px; margin-bottom:8px;
+  }
+  .ticker.grn { background:rgba(74,222,128,.08); border-color:rgba(74,222,128,.2); color:#4ade80; }
+
+  .card-desc { font-size:0.83rem; color:var(--muted); margin-bottom:15px; line-height:1.55; }
+
+  .wa-btn {
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    background:var(--wa); color:#fff; text-decoration:none;
+    padding:10px 14px; border-radius:8px;
+    font-size:0.85rem; font-weight:700;
+    transition:background .2s, transform .15s;
+  }
+  .wa-btn:hover { background:var(--wa-h); transform:scale(1.02); }
+  .wa-btn svg { width:14px; height:14px; fill:#fff; flex-shrink:0; }
+
+  /* shop price row */
+  .card-foot { display:flex; align-items:center; justify-content:space-between; }
+  .price { font-size:1.05rem; font-weight:900; color:var(--accent); }
+  .wa-btn-sm {
+    display:inline-flex; align-items:center; gap:5px;
+    background:var(--wa); color:#fff; text-decoration:none;
+    padding:8px 18px; border-radius:8px;
+    font-size:0.82rem; font-weight:700;
+    transition:background .2s, transform .15s;
+  }
+  .wa-btn-sm:hover { background:var(--wa-h); transform:scale(1.04); }
+  .wa-btn-sm svg { width:13px; height:13px; fill:#fff; }
+
+  /* ══════════════════════════════════════
+     SECTION BACKGROUNDS
+  ══════════════════════════════════════ */
+  #giftcards { background:var(--bg2); }
+  #crypto    { background:var(--bg); }
+  #shop      { background:var(--bg2); }
+  #how       { background:var(--bg); }
+  #blog      { background:var(--bg2); }
+
+  /* ══════════════════════════════════════
+     HOW IT WORKS
+  ══════════════════════════════════════ */
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+  .step {
+    background:var(--card2); border:1px solid var(--cardbord);
+    border-radius:14px; padding:28px 22px; position:relative;
+    transition:border-color .28s;
+  }
+  .step:hover { border-color:var(--accent); }
+  .step-n {
+    font-size:3.5rem; font-weight:900;
+    color:rgba(200,241,53,0.05);
+    position:absolute; top:12px; right:16px; line-height:1;
+  }
+  .step-ico {
+    width:44px; height:44px; border-radius:10px;
+    background:rgba(200,241,53,.08); border:1px solid rgba(200,241,53,.2);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem; margin-bottom:16px;
+  }
+  .step-title { font-weight:800; font-size:0.96rem; color:var(--text); margin-bottom:8px; }
+  .step-desc  { font-size:0.84rem; color:var(--muted); line-height:1.6; }
+
+  /* ══════════════════════════════════════
+     BLOG CARDS
+  ══════════════════════════════════════ */
+  .blog-card {
+    background:var(--card); border:1px solid var(--cardbord);
+    border-radius:14px; overflow:hidden;
+    transition:transform .28s, border-color .28s;
+  }
+  .blog-card:hover { transform:translateY(-4px); border-color:var(--accent); }
+  .blog-thumb {
+    height:148px; width:100%;
+    display:flex; align-items:center; justify-content:center; font-size:2.5rem;
+  }
+  .bt1 { background:linear-gradient(135deg,#0a1a28,#0e2a3e); }
+  .bt2 { background:linear-gradient(135deg,#160e00,#3a2400); }
+  .bt3 { background:linear-gradient(135deg,#060e06,#0a1e0a); }
+  .blog-body { padding:20px 20px 22px; }
+  .blog-tag {
+    display:inline-block;
+    background:rgba(200,241,53,.08); color:var(--accent);
+    border:1px solid rgba(200,241,53,.2);
+    font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em;
+    padding:3px 11px; border-radius:4px; margin-bottom:10px;
+  }
+  .blog-title { font-weight:700; font-size:0.96rem; color:var(--text); line-height:1.45; margin-bottom:9px; }
+  .blog-excerpt { font-size:0.83rem; color:var(--muted); line-height:1.6; margin-bottom:15px; }
+  .blog-meta { font-size:0.75rem; color:var(--muted2); display:flex; gap:14px; }
+
+  /* ══════════════════════════════════════
+     CTA SECTION
+  ══════════════════════════════════════ */
+  .cta-sec {
+    background: var(--card); border-top:1px solid var(--cardbord); border-bottom:1px solid var(--cardbord);
+    padding:80px 28px; text-align:center;
+  }
+  .cta-inner { max-width:560px; margin:0 auto; }
+  .cta-sec .s-title { font-size:clamp(1.8rem,3.5vw,2.5rem); }
+  .cta-sec p { color:var(--muted); font-size:0.95rem; margin-bottom:32px; }
+  .cta-main {
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--wa); color:#fff; text-decoration:none;
+    padding:15px 36px; border-radius:8px;
+    font-weight:800; font-size:1rem;
+    transition:background .2s, transform .2s, box-shadow .2s;
+  }
+  .cta-main:hover { background:var(--wa-h); transform:translateY(-2px); box-shadow:0 10px 32px rgba(37,211,102,.3); }
+  .cta-main svg { width:18px; height:18px; fill:#fff; }
+
+  /* ══════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════ */
+  footer { background:#080808; padding:56px 28px 28px; border-top:1px solid var(--border); }
+  .footer-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:48px; margin-bottom:44px; }
+  .f-logo { display:flex; align-items:center; gap:9px; text-decoration:none; margin-bottom:14px; }
+  .f-logo-icon { width:34px; height:34px; border-radius:8px; background:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1rem; color:#000; }
+  .f-logo-text { font-size:1.2rem; font-weight:800; color:var(--text); }
+  .f-logo-text span { color:var(--accent); }
+  .f-about { font-size:0.85rem; color:var(--muted); line-height:1.7; max-width:280px; }
+  .f-socials { display:flex; gap:9px; margin-top:18px; }
+  .f-socials a {
+    width:34px; height:34px; border-radius:8px;
+    border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--muted); text-decoration:none; font-size:0.78rem; font-weight:700;
+    transition:border-color .2s, color .2s, background .2s;
+  }
+  .f-socials a:hover { border-color:var(--accent); color:var(--accent); background:rgba(200,241,53,.05); }
+  .f-col h4 { font-size:0.86rem; font-weight:800; color:var(--text); margin-bottom:16px; text-transform:uppercase; letter-spacing:.05em; }
+  .f-col ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .f-col ul a { color:var(--muted); text-decoration:none; font-size:0.85rem; transition:color .2s; }
+  .f-col ul a:hover { color:var(--accent); }
+  .footer-btm { max-width:1200px; margin:0 auto; border-top:1px solid var(--border); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  .footer-btm p { font-size:0.8rem; color:var(--muted2); }
+  .footer-btm a { color:var(--accent); text-decoration:none; }
+
+  /* ══════════════════════════════════════
+     FLOATING WA
+  ══════════════════════════════════════ */
+  .wa-float {
+    position:fixed; bottom:26px; right:26px; z-index:300;
+    width:54px; height:54px; border-radius:50%;
+    background:var(--wa); color:#fff; text-decoration:none;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 22px rgba(37,211,102,.45);
+    animation:bob 2.5s ease-in-out infinite;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .wa-float:hover { animation:none; transform:scale(1.12); box-shadow:0 10px 30px rgba(37,211,102,.55); }
+  .wa-float svg { width:25px; height:25px; fill:#fff; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+  /* ══════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════ */
+  @media(max-width:800px) {
+    .nav-links, .nav-wa { display:none; }
+    .hamburger { display:flex; }
+    .footer-grid { grid-template-columns:1fr; gap:30px; }
+    section { padding:68px 18px; }
+    .hero { padding:90px 18px 60px; }
+    .hero-stats { gap:26px; }
+    .connect-box { margin:0 18px; padding:22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo-wrap">
+      <div class="logo-icon">M</div>
+      <span class="logo-text">Meek<span>hub</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#giftcards">Gift Cards</a></li>
+      <li><a href="#crypto">Crypto</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#blog">Blog</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="https://wa.me/2349075870779?text=Hello+Meekhub" target="_blank" class="nav-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Chat Us
+      </a>
+      <button class="hamburger" onclick="document.getElementById('mob').classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<div class="mob-menu" id="mob">
+  <button class="mob-close" onclick="document.getElementById('mob').classList.remove('open')">✕</button>
+  <a href="#giftcards" onclick="document.getElementById('mob').classList.remove('open')">Gift Cards</a>
+  <a href="#crypto"    onclick="document.getElementById('mob').classList.remove('open')">Crypto</a>
+  <a href="#shop"      onclick="document.getElementById('mob').classList.remove('open')">Shop</a>
+  <a href="#how"       onclick="document.getElementById('mob').classList.remove('open')">How It Works</a>
+  <a href="#blog"      onclick="document.getElementById('mob').classList.remove('open')">Blog</a>
+  <a href="https://wa.me/2349075870779?text=Hello+Meekhub" target="_blank" style="color:var(--wa)">💬 WhatsApp</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🟢 Open 24 / 7 — Instant payouts</div>
+      <h1>Nigeria's Trusted<br>Hub for <span class="lime">Gift Cards</span><br>&amp; <span class="lime">Crypto</span></h1>
+      <p class="hero-sub">Sell your gift cards and crypto at the best naira rates. Fast verification, instant bank payment — all through WhatsApp. No forms, no stress.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/2349075870779?text=Hello+Meekhub%2C+I+want+to+trade" target="_blank" class="btn-wa-lg">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Trade on WhatsApp
+        </a>
+        <a href="#giftcards" class="btn-ghost">Browse Gift Cards →</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-n">500<span>+</span></div><div class="stat-l">Happy Traders</div></div>
+        <div><div class="stat-n">24<span>/7</span></div><div class="stat-l">Always Open</div></div>
+        <div><div class="stat-n">15<span>min</span></div><div class="stat-l">Avg Payout</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- connect box (reference site style) -->
+<div class="connect-box">
+  <h3>Connect with Meekhub — Start Trading Now</h3>
+  <p>Send us a WhatsApp message with your gift card or crypto details to get the best rate and instant payment.</p>
+  <div class="connect-row">
+    <input class="connect-input" type="text" placeholder="What do you want to sell? e.g. Apple $100 gift card, 0.01 BTC…" readonly onclick="window.open('https://wa.me/2349075870779?text=Hello+Meekhub','_blank')">
+    <a href="https://wa.me/2349075870779?text=Hello+Meekhub%2C+I+want+to+trade" target="_blank" class="btn-lime" style="white-space:nowrap">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Trade Now
+    </a>
+  </div>
+</div>
+
+<!-- ══ GIFT CARDS ══ -->
+<section id="giftcards">
+  <div class="sw">
+    <div class="reveal">
+      <div class="s-tag">Gift Cards</div>
+      <div class="s-title">Sell Your Gift Cards</div>
+      <p class="s-sub">We buy all major gift cards at the best naira rates. Tap a card to start trading instantly on WhatsApp.</p>
+    </div>
+    <div class="grid-4 reveal">
+
+      <div class="card">
+        <div class="cv cv-apple">🍎</div>
+        <div class="card-body">
+          <div class="card-name">Apple Gift Card</div>
+          <div class="card-desc">US, UK, Canada & more. Physical cards & e-codes welcome at the best rates.</div>
+          <a href="https://wa.me/2349075870779?text=I+want+to+sell+my+Apple+Gift+Card" target="_blank" class="wa-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Sell on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cv cv-itunes">🎵</div>
+        <div class="card-body">
+          <div class="card-name">iTunes Gift Card</div>
+          <div class="card-desc">US iTunes cards at great rates. Fast and reliable payment guaranteed every time.</div>
+          <a href="https://wa.me/2349075870779?text=I+want+to+sell+my+iTunes+Gift+Card" target="_blank" class="wa-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Sell on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cv cv-google">▶️</div>
+        <div class="card-body">
+          <div class="card-name">Google Play Card</div>
+          <div class="card-desc">US Google Play gift cards at the best market rates. Instant naira payment.</div>
+          <a href="https://wa.me/2349075870779?text=I+want+to+sell+my+Google+Play+Card" target="_blank" class="wa-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Sell on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cv cv-steam">🎮</div>
+        <div class="card-body">
+          <div class="card-name">Steam Gift Card</div>
+          <div class="card-desc">All denominations accepted. Sell your Steam wallet cards instantly.</div>
+          <a href="https://wa.me/2349075870779?text=I+want+to+sell+my+Steam+Gift+Card" target="_blank" class="wa-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Sell on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cv cv-ebay">🛍️</div>
+        <div class="card-body">
+          <div class="card-name">eBay / Amex / Macy's / Vanilla</div>
+          <div class="card-desc">American Express, eBay, Macy's and Vanilla gift cards accepted.</div>
+          <a href="https://wa.me/2349075870779?text=I+want+to+sell+my+eBay+Amex+Gift+Card" target="_blank" class="wa-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Sell on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cv cv-sephora">💄</div>
+        <div class="card-body">
+          <div class="card-name">Sephora / Nike / NordStrom</div>
+          <div class="card-desc">Fashion and beauty gift cards converted to naira at great rates.</div>
+          <a href="https://wa.me/2349075870779?text=I+want+to+sell+my+Sephora+Gift+Card" target="_blank" class="wa-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Sell on WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CRYPTO ══ -->
+<style>
+  /* ── Crypto Rate Calculator ── */
+  .crypto-rate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .crc {
+    background: var(--card2);
+    border: 1.5px solid var(--cardbord);
+    border-radius: 14px;
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .crc::after {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.04) 50%,transparent 60%);
+    transform:translateX(-100%); transition:transform .5s;
+  }
+  .crc:hover::after { transform:translateX(100%); }
+  .crc:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .crc.active {
+    border-color: var(--accent);
+    background: var(--card);
+    box-shadow: 0 0 0 1px rgba(200,241,53,.15), 0 8px 24px rgba(200,241,53,.08);
+  }
+  .crc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .crc-icon { font-size: 2rem; line-height: 1; }
+  .crc-badge {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; padding: 3px 9px; border-radius: 5px;
+    background: rgba(200,241,53,.1); border: 1px solid rgba(200,241,53,.2); color: var(--accent);
+  }
+  .crc-badge.grn { background:rgba(74,222,128,.08); border-color:rgba(74,222,128,.2); color:#4ade80; }
+  .crc-name { font-weight: 800; font-size: 0.97rem; color: var(--text); margin-bottom: 3px; }
+  .crc-rate { font-size: 1.5rem; font-weight: 900; color: var(--accent); letter-spacing: -0.03em; line-height: 1; }
+  .crc-rate-sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+  .crc-sel-dot {
+    display: none; position: absolute; top: 12px; right: 12px;
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 8px rgba(200,241,53,.6);
+  }
+  .crc.active .crc-sel-dot { display: block; }
+
+  .calc-box {
+    background: var(--card);
+    border: 1px solid var(--cardbord);
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+  }
+  .calc-box h3 {
+    font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 4px;
+  }
+  .calc-box p { font-size: 0.84rem; color: var(--muted); margin-bottom: 22px; }
+
+  .calc-fields {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;
+  }
+  @media(max-width:600px){ .calc-fields { grid-template-columns:1fr; } }
+
+  .calc-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .calc-select, .calc-input {
+    width: 100%; background: #0d0d0d; border: 1px solid var(--border);
+    color: var(--text); padding: 12px 14px; border-radius: 10px;
+    font-size: 0.95rem; font-family: inherit; outline: none;
+    transition: border-color .2s;
+  }
+  .calc-select:focus, .calc-input:focus { border-color: var(--accent); }
+  .calc-select option { background: #111; }
+
+  .calc-payout {
+    background: linear-gradient(135deg, var(--card2), #0a1a05);
+    border: 1px solid var(--cardbord);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .calc-payout-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing:.06em; }
+  .calc-payout-amt { font-size: 2rem; font-weight: 900; color: var(--accent); letter-spacing: -0.03em; line-height:1; }
+  .calc-payout-note { font-size: 0.73rem; color: var(--muted2); margin-top: 3px; }
+
+  .calc-wa-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 15px; border-radius: 12px;
+    background: var(--wa); color: #fff;
+    font-size: 1rem; font-weight: 800; border: none; cursor: pointer;
+    transition: background .2s, transform .2s, box-shadow .2s;
+    text-decoration: none;
+  }
+  .calc-wa-btn:hover { background: var(--wa-h); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,211,102,.35); }
+  .calc-wa-btn svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+  .calc-disclaimer { font-size: 0.73rem; color: var(--muted2); text-align: center; margin-top: 10px; }
+</style>
+
+<section id="crypto">
+  <div class="sw">
+    <div class="reveal">
+      <div class="s-tag crypto">Crypto</div>
+      <div class="s-title">Sell Your Crypto</div>
+      <p class="s-sub">Check our live rates, enter your amount, and get paid to your bank — all through WhatsApp in minutes.</p>
+    </div>
+
+    <!-- Rate cards — built from RATES config by JS -->
+    <div class="crypto-rate-grid reveal" id="cryptoRateGrid"></div>
+
+    <!-- Calculator -->
+    <div class="calc-box reveal">
+      <h3>Calculate Your Payout</h3>
+      <p>Select a coin above or from the dropdown, enter your USD amount, then sell directly on WhatsApp.</p>
+      <div class="calc-fields">
+        <div>
+          <div class="calc-label">You're selling</div>
+          <select class="calc-select" id="calcCoin" onchange="syncFromSelect()"></select>
+        </div>
+        <div>
+          <div class="calc-label">Amount (USD $)</div>
+          <input class="calc-input" type="number" id="calcAmt" placeholder="e.g. 50" min="10" max="49999" oninput="calcPayout()" />
+        </div>
+      </div>
+      <div class="calc-payout">
+        <div>
+          <div class="calc-payout-label">You'll receive</div>
+          <div class="calc-payout-amt" id="payoutDisplay">₦ 0.00</div>
+          <div class="calc-payout-note">After ₦30 bank transfer charge</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="calc-payout-label">Rate used</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--text);" id="rateDisplay">₦1,365 / $1</div>
+        </div>
+      </div>
+      <button class="calc-wa-btn" onclick="sellOnWhatsApp()">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Sell Now on WhatsApp
+      </button>
+      <p class="calc-disclaimer">₦30 bank transfer charge deducted. We are not responsible for wrong account details. All trades are final.</p>
+    </div>
+
+    <!-- old grid placeholder needed for closing tag below -->
+    <div class="grid-4 reveal" style="display:none;">
+
+      <div class="card" style="border-color:#2a4010;">
+        <div class="cv cv-btc" style="font-size:3.5rem; font-weight:900; color:#f7931a; font-family:monospace;">₿</div>
+        <div class="card-body">
+          <div class="card-name">Bitcoin</div>
+          <div class="ticker">BTC</div>
+          <div class="card-desc">Sell your Bitcoin at the best naira rate. Fast confirmation and instant bank payout.</div>
+          <a href="https://wa.me/2349075870779?text=I+want+to+sell+my+Bitcoin" target="_blank" class="wa-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Sell BTC on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:#2a4010;">
+        <div class="cv cv-eth" style="font-size:2.8rem; font-weight:900; color:#627eea;">⟠</div>
+        <div class="card-body">
+          <div class="card-name">Ethereum</div>
+          <div class="ticker">ETH</div>
+          <div class="card-desc">Trading Ethereum just got easier on Meekhub. Get the best ETH/NGN rate with fast settlement.</div>
+          <a href="https://wa.me/2349075870779?text=I+want+to+sell+my+Ethereum" target="_blank" class="wa-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Sell ETH on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:#2a4010;">
+        <div class="cv cv-usdt" style="font-size:3rem; font-weight:900; color:#26a17b;">₮</div>
+        <div class="card-body">
+          <div class="card-name">USDT — Tether</div>
+          <div class="ticker">USDT · TRC20 / ERC20</div>
+          <div class="card-desc">Buy and sell USDT at the sweetest rates. Both TRC20 and ERC20 networks supported.</div>
+          <a href="https://wa.me/2349075870779?text=I+want+to+sell+my+USDT" target="_blank" class="wa-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Sell USDT on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:#2a4010;">
+        <div class="cv cv-pm" style="font-size:2.8rem; color:#c8f135;">💎</div>
+        <div class="card-body">
+          <div class="card-name">Perfect Money</div>
+          <div class="ticker">PM · USD Balance</div>
+          <div class="card-desc">Sell Perfect Money USD balance at competitive naira rates. Fast and reliable.</div>
+          <a href="https://wa.me/2349075870779?text=I+want+to+sell+my+Perfect+Money" target="_blank" class="wa-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Sell PM on WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ SHOP ══ -->
+<section id="shop">
+  <div class="sw">
+    <div class="reveal">
+      <div class="s-tag shop">Shop</div>
+      <div class="s-title">Items For Sale</div>
+      <p class="s-sub">Browse available items and order directly via WhatsApp. Trusted, fast delivery across Nigeria.</p>
+    </div>
+    <div class="grid-4 reveal">
+
+      <div class="card">
+        <div class="cv cv-s1">📱</div>
+        <div class="card-body">
+          <div class="card-name">iPhone 15 Pro Max</div>
+          <div class="card-desc">256GB, Space Black. Brand new sealed box with full warranty.</div>
+          <div class="card-foot">
+            <div class="price">₦850,000</div>
+            <a href="https://wa.me/2349075870779?text=I+want+to+buy+iPhone+15+Pro+Max" target="_blank" class="wa-btn-sm">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+              Order
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cv cv-s2">💻</div>
+        <div class="card-body">
+          <div class="card-name">MacBook Air M2</div>
+          <div class="card-desc">13-inch, 8GB RAM, 256GB SSD. Midnight colour, sealed box.</div>
+          <div class="card-foot">
+            <div class="price">₦1,200,000</div>
+            <a href="https://wa.me/2349075870779?text=I+want+to+buy+MacBook+Air+M2" target="_blank" class="wa-btn-sm">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+              Order
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cv cv-s3">⌚</div>
+        <div class="card-body">
+          <div class="card-name">Apple Watch Series 9</div>
+          <div class="card-desc">45mm GPS, Starlight Aluminium. Brand new, unopened box.</div>
+          <div class="card-foot">
+            <div class="price">₦320,000</div>
+            <a href="https://wa.me/2349075870779?text=I+want+to+buy+Apple+Watch+Series+9" target="_blank" class="wa-btn-sm">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+              Order
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cv cv-s4">🎧</div>
+        <div class="card-body">
+          <div class="card-name">AirPods Pro (2nd Gen)</div>
+          <div class="card-desc">Active Noise Cancellation, MagSafe charging case. Sealed.</div>
+          <div class="card-foot">
+            <div class="price">₦180,000</div>
+            <a href="https://wa.me/2349075870779?text=I+want+to+buy+AirPods+Pro" target="_blank" class="wa-btn-sm">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+              Order
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section id="how">
+  <div class="sw">
+    <div class="reveal">
+      <div class="s-tag">Process</div>
+      <div class="s-title">How It Works</div>
+      <p class="s-sub">Three simple steps to sell your gift cards or crypto and get paid fast.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-ico">💬</div>
+        <div class="step-title">Chat on WhatsApp</div>
+        <div class="step-desc">Tap any "Sell" or "Order" button to open a WhatsApp chat directly. No login, no forms required.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-ico">📸</div>
+        <div class="step-title">Send Card / Crypto Details</div>
+        <div class="step-desc">Share your gift card details or crypto transaction info. We verify and give you the best rate in real time.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-ico">💸</div>
+        <div class="step-title">Get Paid Instantly</div>
+        <div class="step-desc">Receive naira payment directly to your bank account within 15 minutes. Fast, secure, reliable.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <div class="step-ico">🔄</div>
+        <div class="step-title">Trade Again Anytime</div>
+        <div class="step-desc">We are here 24/7. Come back whenever you have more cards or crypto. Meekhub is always ready.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BLOG ══ -->
+<section id="blog">
+  <div class="sw">
+    <div class="reveal">
+      <div class="s-tag blog">Blog</div>
+      <div class="s-title">Tips &amp; Updates</div>
+      <p class="s-sub">Stay informed about gift card trading, crypto rates, and getting the best out of Meekhub.</p>
+    </div>
+    <div class="grid-3 reveal">
+
+      <div class="blog-card">
+        <div class="blog-thumb bt1">📈</div>
+        <div class="blog-body">
+          <span class="blog-tag">Gift Cards</span>
+          <div class="blog-title">How to Get the Best Rate When Selling Apple Gift Cards in Nigeria</div>
+          <div class="blog-excerpt">Apple cards have varying rates depending on region, denomination, and whether physical or e-code. Here's what you need to know...</div>
+          <div class="blog-meta"><span>May 10, 2025</span><span>3 min read</span></div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-thumb bt2">₿</div>
+        <div class="blog-body">
+          <span class="blog-tag">Crypto</span>
+          <div class="blog-title">Bitcoin Trading in Nigeria: What You Should Know Before You Start</div>
+          <div class="blog-excerpt">With the rise of P2P crypto trading in Nigeria, knowing the right timing can make a big difference in how much naira you get...</div>
+          <div class="blog-meta"><span>Apr 28, 2025</span><span>5 min read</span></div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-thumb bt3">🛡️</div>
+        <div class="blog-body">
+          <span class="blog-tag">Safety</span>
+          <div class="blog-title">5 Red Flags When Trading Gift Cards Online</div>
+          <div class="blog-excerpt">Scammers are everywhere in the gift card market. We break down the biggest warning signs so you never get burned...</div>
+          <div class="blog-meta"><span>Apr 15, 2025</span><span>4 min read</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<div class="cta-sec">
+  <div class="cta-inner reveal">
+    <div class="s-tag" style="margin:0 auto 14px;">Ready to Trade?</div>
+    <div class="s-title">Get Paid Fast &amp; Easy</div>
+    <p>Join hundreds of traders who trust Meekhub for the best rates and instant payouts. We're one message away — 24 hours a day.</p>
+    <a href="https://wa.me/2349075870779?text=Hello+Meekhub%2C+I+want+to+trade" target="_blank" class="cta-main">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Chat Us on WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="f-logo">
+        <div class="f-logo-icon">M</div>
+        <span class="f-logo-text">Meek<span>hub</span></span>
+      </a>
+      <p class="f-about">A fast, reliable and trustworthy digital exchange platform. We buy gift cards and crypto with instant naira payouts — 24 hours a day, 7 days a week.</p>
+      <div class="f-socials">
+        <a href="#" title="Facebook">fb</a>
+        <a href="#" title="X / Twitter">𝕏</a>
+        <a href="#" title="Instagram">ig</a>
+        <a href="https://wa.me/2349075870779" target="_blank" title="WhatsApp">wa</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#giftcards">Gift Cards</a></li>
+        <li><a href="#crypto">Crypto</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#blog">Blog</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact Us</h4>
+      <ul>
+        <li><a href="https://wa.me/2349075870779" target="_blank">WhatsApp Us</a></li>
+        <li><a href="tel:08000000000">08000000000</a></li>
+        <li><a href="mailto:hello@meekhub.com">hello@meekhub.com</a></li>
+        <li><a href="#">Open 24/7</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-btm">
+    <p>© 2025 Meekhub. All rights reserved.</p>
+    <p>Built for <a href="#">Meekhub Nigeria</a></p>
+  </div>
+</footer>
+
+<!-- floating WA -->
+<a href="https://wa.me/2349075870779?text=Hello+Meekhub" target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.135 1.534 5.87L.057 23.885l6.186-1.453A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.515-5.3-1.415l-.38-.226-3.674.863.934-3.565-.248-.39A9.947 9.947 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<script>
+/* ============================================================
+   ✏️  MEEKHUB RATES — EDIT ONLY THIS SECTION WHEN RATES CHANGE
+   ============================================================
+   HOW TO UPDATE:
+   • Change the number after each coin name below
+   • Numbers are NGN paid per $1 USD
+   • Save the file → commit to GitHub → Netlify deploys automatically
+   ============================================================ */
+
+  const RATES = [
+    { coin: 'BTC',  label: 'Bitcoin',      sub: 'per $1 USD',          rate: 1360, icon: '₿',  iconColor: '#f7931a', badge: 'BTC',  badgeClass: ''    },
+    { coin: 'USDT', label: 'Tether USDT',  sub: 'TRC20 / ERC20 · per $1', rate: 1360, icon: '₮',  iconColor: '#26a17b', badge: 'USDT', badgeClass: 'grn' },
+    { coin: 'ETH',  label: 'Ethereum',     sub: 'per $1 USD',          rate: 1360, icon: '⟠',  iconColor: '#627eea', badge: 'ETH',  badgeClass: ''    },
+    { coin: 'PM',   label: 'Perfect Money',sub: 'per $1 USD',          rate: 1200, icon: '✦',  iconColor: '#a855f7', badge: 'PM',   badgeClass: ''    },
+  ];
+
+/* ============================================================
+   ✋ STOP HERE — do not edit anything below unless you know JS
+   ============================================================ */
+
+  const BANK_FEE = 30; // ₦30 bank transfer charge — change if needed
+
+  let activeCoin = RATES[0].coin;
+  let activeRate = RATES[0].rate;
+
+  /* ── Build rate cards from RATES array ── */
+  function buildRateCards() {
+    const grid = document.getElementById('cryptoRateGrid');
+    const sel  = document.getElementById('calcCoin');
+    grid.innerHTML = '';
+    sel.innerHTML  = '';
+
+    RATES.forEach((r, i) => {
+      /* card */
+      const card = document.createElement('div');
+      card.className = 'crc' + (i === 0 ? ' active' : '');
+      card.dataset.coin = r.coin;
+      card.dataset.rate = r.rate;
+      card.onclick = function(){ selectCoin(this); };
+      card.innerHTML = `
+        <div class="crc-sel-dot"></div>
+        <div class="crc-top">
+          <span class="crc-icon" style="color:${r.iconColor}">${r.icon}</span>
+          <span class="crc-badge ${r.badgeClass}">${r.badge}</span>
+        </div>
+        <div class="crc-name">${r.label}</div>
+        <div class="crc-rate">₦${r.rate.toLocaleString('en-NG')}</div>
+        <div class="crc-rate-sub">${r.sub}</div>`;
+      grid.appendChild(card);
+
+      /* dropdown option */
+      const opt = document.createElement('option');
+      opt.value = r.coin;
+      opt.dataset.rate = r.rate;
+      opt.textContent = r.label + ' (' + r.badge + ')';
+      sel.appendChild(opt);
+    });
+  }
+
+  /* ── Scroll reveal ── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('on'), i * 60);
+    });
+  }, { threshold: 0.08 });
+
+  function selectCoin(el) {
+    document.querySelectorAll('.crc').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    activeCoin = el.dataset.coin;
+    activeRate = parseInt(el.dataset.rate, 10);
+    const sel = document.getElementById('calcCoin');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === activeCoin) { sel.selectedIndex = i; break; }
+    }
+    calcPayout();
+  }
+
+  function syncFromSelect() {
+    const sel  = document.getElementById('calcCoin');
+    const opt  = sel.options[sel.selectedIndex];
+    activeCoin = opt.value;
+    activeRate = parseInt(opt.dataset.rate, 10);
+    document.querySelectorAll('.crc').forEach(c => {
+      c.classList.toggle('active', c.dataset.coin === activeCoin);
+    });
+    calcPayout();
+  }
+
+  function calcPayout() {
+    const amtRaw = document.getElementById('calcAmt').value;
+    const amt    = parseFloat(amtRaw);
+    const payoutEl = document.getElementById('payoutDisplay');
+    const rateEl   = document.getElementById('rateDisplay');
+    rateEl.textContent = '₦' + activeRate.toLocaleString('en-NG') + ' / $1';
+    if (!amtRaw || isNaN(amt) || amt <= 0) { payoutEl.textContent = '₦ 0.00'; return; }
+    const net = Math.max(amt * activeRate - BANK_FEE, 0);
+    payoutEl.textContent = '₦ ' + net.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function sellOnWhatsApp() {
+    const amtRaw = document.getElementById('calcAmt').value;
+    const amt    = parseFloat(amtRaw);
+    if (!amtRaw || isNaN(amt) || amt <= 0) { alert('Please enter the USD amount you want to sell first.'); return; }
+    const net = Math.max(amt * activeRate - BANK_FEE, 0);
+    const r   = RATES.find(x => x.coin === activeCoin);
+    const msg = encodeURIComponent(
+      'Hello Meekhub! 👋\n\nI want to sell my ' + (r ? r.label + ' (' + r.badge + ')' : activeCoin) + '.\n\n' +
+      '💵 Amount (USD): $' + amt.toLocaleString('en-US') + '\n' +
+      '📈 Rate: ₦' + activeRate.toLocaleString('en-NG') + ' per $1\n' +
+      '🇳🇬 I expect to receive: ₦' + net.toLocaleString('en-NG', {minimumFractionDigits:2,maximumFractionDigits:2}) + '\n\n' +
+      'Please confirm and send your wallet address. Thank you!'
+    );
+    window.open('https://wa.me/2349075870779?text=' + msg, '_blank');
+  }
+
+  /* ── Init ── */
+  buildRateCards();
+  document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+  calcPayout();
+</script>
+</body>
+</html>
